@@ -1,0 +1,1 @@
+{"name":"Local: ternary_dp","url":"c:\\CF qs\\Mislleneous\\.vscode\\ternary_dp.cpp","tests":[{"id":1775860693234,"input":"3\n2\n3\n6\n","output":"1\n2\n22\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\CF qs\\Mislleneous\\.vscode\\ternary_dp.cpp","group":"local","local":true}

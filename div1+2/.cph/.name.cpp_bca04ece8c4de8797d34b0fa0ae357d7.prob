@@ -1,0 +1,1 @@
+{"name":"Local: name","url":"c:\\CF qs\\div1+2\\name.cpp","tests":[{"id":1782372047259,"input":"CH*R*S*I*A","output":""},{"id":1782372077437,"input":"V*N*D","output":""},{"id":1782372090992,"input":"K*L*A*N*","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\CF qs\\div1+2\\name.cpp","group":"local","local":true}

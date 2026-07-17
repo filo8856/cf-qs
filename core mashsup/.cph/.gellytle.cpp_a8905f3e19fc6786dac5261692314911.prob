@@ -1,0 +1,1 @@
+{"name":"Local: gellytle","url":"c:\\CF qs\\core mashsup\\gellytle.cpp","tests":[{"id":1774715480741,"input":"1\n5\n72 1470 3456 1323 2800","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\CF qs\\core mashsup\\gellytle.cpp","group":"local","local":true}

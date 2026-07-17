@@ -1,0 +1,1 @@
+{"name":"Local: dungeon_game","url":"c:\\CF qs\\Nihira\\dungeon_game.cpp","tests":[{"id":1768037380493,"input":"3 3\n-2 -3 3 \n-5 -10 1\n10 30 -5","output":"7"},{"id":1768039897453,"input":"3 3\n1 -3 3\n0 -2 0 \n-3 -3 -3","output":"3"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\CF qs\\Nihira\\dungeon_game.cpp","group":"local","local":true}
