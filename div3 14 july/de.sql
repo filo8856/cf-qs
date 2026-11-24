@@ -1,0 +1,1 @@
+SELECT * FROM workers WHERE first_name LIKE "%h" AND LENGTH(first_name)=6;

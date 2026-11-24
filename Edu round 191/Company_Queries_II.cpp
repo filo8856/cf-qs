@@ -150,11 +150,11 @@ ostream &operator<<(ostream &os, const multiset<T> &ms)
     os << "}";
     return os;
 }
-void binlift(int node, int n, vector<int> &p, vector<vector<int>> &child, vector<vector<int>> &b, int d,vector<int> &de)
+void binlift(int node, int n, vector<int> &p, vector<vector<int>> &child, vector<vector<int>> &b, int d, vector<int> &de)
 {
 
     int LN = __lg(n) + 1, i;
-    de[node]=d;
+    de[node] = d;
     for (i = 0; i < LN; i++)
     {
         if (1ll << i <= d)
@@ -166,23 +166,35 @@ void binlift(int node, int n, vector<int> &p, vector<vector<int>> &child, vector
         }
     }
     for (auto x : child[node])
-        binlift(x, n, p, child, b, d + 1,de);
+        binlift(x, n, p, child, b, d + 1, de);
 }
 int query(int x, int k, vector<vector<int>> &b)
 {
     int LN = __lg(b.size()) + 1;
-    if(k==0)
-    return x;
+    if (k == 0)
+        return x;
     for (int i = LN; i >= 0; i--)
     {
         if (b[x][i] != -1 && (1ll << i <= k))
-        return query(b[x][i], k - (1ll << i), b);
+            return query(b[x][i], k - (1ll << i), b);
     }
     return -1;
 }
-int lca(int x,int k,vector<vector<int>> &b)
+int lca(int x, int y, vector<vector<int>> &b)
 {
-    
+    if (x == y)
+        return x;
+
+    for (int i = (int)b[0].size() - 1; i >= 0; i--)
+    {
+        if (b[x][i] != -1 && b[y][i] != -1 && b[x][i] != b[y][i])
+        {
+            x = b[x][i];
+            y = b[y][i];
+        }
+    }
+
+    return b[x][0];
 }
 int32_t main()
 {
@@ -199,7 +211,7 @@ int32_t main()
         cin >> n >> q;
         vector<int> p(n + 1);
         vector<vector<int>> child(n + 1);
-        vector<int> de(n+1);
+        vector<int> de(n + 1);
         for (i = 2; i <= n; i++)
         {
             cin >> p[i];
@@ -208,19 +220,19 @@ int32_t main()
         p[1] = -1;
         int LN = __lg(n) + 1;
         vector<vector<int>> b(n + 1, vector<int>(LN + 1, -1));
-        binlift(1, n, p, child, b, 0,de);
+        binlift(1, n, p, child, b, 0, de);
 
         for (i = 0; i < q; i++)
         {
             int x, k;
             cin >> x >> k;
 
-            if(de[x]>de[k])
-            swap(x,k);
+            if (de[x] > de[k])
+                swap(x, k);
 
-            k=query(k,de[k]-de[x],b);
+            k = query(k, de[k] - de[x], b);
 
-            cout<<lca(x,k,b);
+            cout << lca(x, k, b) << endl;
         }
     }
     return 0;

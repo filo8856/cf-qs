@@ -320,7 +320,39 @@ int32_t main()
         }
         cout<<ma<<endl;
     }
+
+
+
+
+    vector<int> spf(n+1);
+    for(i=2;i<=n;i++)
+    spf[i]=i;
+    for(i=2;i*i<=n;i++)
+    {
+        if(spf[i]==i)
+        {
+            for(j=i*i;j<=n;j+=i)
+            {
+                if(spf[j]==j)
+                spf[j]=i;
+            }
+        }
+    }
+
+
+
     return 0;
+}
+vector<int> spf;
+vector<int> fun(int n)
+{   
+    vector<int> f;
+    while(n!=1)
+    {
+    int p=spf[n];
+    f.push_back(p);
+    n/=p;
+    }
 }
 /*
  * ALWAYS USE FIXED << SETPRECISION WHILE OUTPUTTING FLOATS

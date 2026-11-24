@@ -290,16 +290,16 @@ int32_t main()
     cin >> T;
     while (T--)
     {
-        int x,y,z;
-        cin >> n>>x>>y>>z;
-        if((n+x-1)/x <=z)
+        int x, y, z;
+        cin >> n >> x >> y >> z;
+        if ((n + x - 1) / x <= z)
         {
-            cout<<(n+x+y-1)/(x+y)<<endl;
+            cout << (n + x + y - 1) / (x + y) << endl;
         }
         else
         {
-            int ans=min(z+(n-x*z +x+10*y-1)/(x+10*y),(n+x+y-1)/(x+y));
-            cout<<ans<<endl;
+            int ans = min(z + (n - x * z + x + 10 * y - 1) / (x + 10 * y), (n + x + y - 1) / (x + y));
+            cout << ans << endl;
         }
     }
     return 0;
